@@ -3,6 +3,32 @@
 For information on how to set up a pipeline for this repository, see [Create your first pipeline](https://docs.microsoft.com/azure/devops/pipelines/get-started-yaml?view=azure-devops).
 For more information on building .NET Core applications, see [.NET Core](https://docs.microsoft.com/azure/devops/pipelines/languages/dotnet-core?view=azure-devops).
 
+# Text anomaly detection (script)
+
+This repo also includes a small **text anomaly detection** utility:
+
+- **Script**: `scripts/text_anomaly_detection.py`
+- **Method**: TF‑IDF (character n‑grams) + Isolation Forest (unsupervised)
+- **Input format**: one text example per line
+
+Install deps:
+
+```bash
+python3 -m pip install -r scripts/requirements.txt
+```
+
+Train on "normal" text:
+
+```bash
+python3 scripts/text_anomaly_detection.py train --train-file normal.txt --model-out model.joblib
+```
+
+Score new texts:
+
+```bash
+python3 scripts/text_anomaly_detection.py score --model model.joblib --input-file incoming.txt --only-anomalies
+```
+
 # Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a
