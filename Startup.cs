@@ -1,9 +1,10 @@
-﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using pipelines_dotnet_core.Services;
 
 namespace pipelines_dotnet_core
 {
@@ -26,8 +27,22 @@ namespace pipelines_dotnet_core
                   options.MinimumSameSitePolicy = SameSiteMode.None;
               });
 
+            services.AddControllersWithViews();
 
-            services.AddRazorPages();
+            // Demo model: replace this with your own "normal" corpus.
+            services.AddSingleton(sp =>
+            {
+                var normalCorpus = new[]
+                {
+                    "Welcome to our site. Browse products and learn more about our services.",
+                    "This application demonstrates an ASP.NET Core MVC app with Razor views.",
+                    "Contact support if you need help with your account or billing questions.",
+                    "Privacy policy: we respect your data and explain how it is used.",
+                    "Sign in to manage your profile and update your preferences.",
+                };
+
+                return TextAnomalyDetector.Train(normalCorpus);
+            });
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
